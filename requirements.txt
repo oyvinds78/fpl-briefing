@@ -1,0 +1,2 @@
+# Ingen eksterne avhengigheter — bruker kun Python stdlib.
+# Alt som trengs: python >= 3.10

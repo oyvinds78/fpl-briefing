@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fargepaletter — FPL Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #0c0d10; color: #e4e5ed; padding: 2rem; max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 1.3rem; margin-bottom: 0.25rem; }
+.sub { color: #7a7d8a; font-size: 0.85rem; margin-bottom: 2rem; }
+.palette-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+.palette-card { border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.06); cursor: pointer; transition: transform 0.1s, box-shadow 0.1s; }
+.palette-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+.palette-swatch { padding: 1.25rem; }
+.palette-swatch h2 { font-size: 1rem; margin-bottom: 0.3rem; }
+.palette-swatch .desc { font-size: 0.78rem; color: var(--text-muted, #7a7d8a); margin-bottom: 1rem; }
+.color-row { display: flex; gap: 0.4rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+.color-chip { width: 2rem; height: 2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06); flex-shrink: 0; }
+.color-label { font-size: 0.65rem; color: #7a7d8a; text-align: center; margin-top: 0.2rem; }
+.preview-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; margin-bottom: 0.5rem; }
+.preview-card h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; color: var(--text); }
+.preview-row { display: flex; gap: 0.5rem; font-size: 0.78rem; padding: 0.3rem 0; border-bottom: 1px solid var(--border); }
+.preview-row:last-child { border-bottom: none; }
+.preview-row .label { color: var(--text-muted); min-width: 3rem; }
+.preview-row .value { color: var(--accent); font-weight: 600; }
+.preview-badge { display: inline-block; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.7rem; font-weight: 600; background: var(--accent-dim, rgba(108,140,255,0.12)); color: var(--accent); }
+#status { margin-top: 2rem; font-size: 0.85rem; color: #7a7d8a; text-align: center; }
+/* Emerald */
+.p1 { --bg: #0b0f0e; --bg-card: #111615; --border: #1a221f; --text: #e0e9e4; --text-muted: #6b7a71; --text-dim: #3d4a43; --accent: #34d399; --accent-dim: rgba(52,211,153,0.12); }
+/* Plum */
+.p2 { --bg: #0e0b10; --bg-card: #161218; --border: #221d26; --text: #e6e0ea; --text-muted: #7a6d82; --text-dim: #4a3d52; --accent: #c084fc; --accent-dim: rgba(192,132,252,0.12); }
+/* Amber */
+.p3 { --bg: #100d09; --bg-card: #181410; --border: #241e16; --text: #eae2d6; --text-muted: #827568; --text-dim: #52473b; --accent: #fbbf24; --accent-dim: rgba(251,191,36,0.12); }
+/* Nord */
+.p4 { --bg: #0c0f12; --bg-card: #13171c; --border: #1b2128; --text: #e2e6ec; --text-muted: #717a86; --text-dim: #404752; --accent: #81a1c1; --accent-dim: rgba(129,161,193,0.12); }
+/* Monochrome */
+.p5 { --bg: #090909; --bg-card: #111111; --border: #1a1a1a; --text: #e8e8e8; --text-muted: #777777; --text-dim: #444444; --accent: #e8e8e8; --accent-dim: rgba(255,255,255,0.06); }
+</style>
+</head>
+<body>
+<h1>🎨 Fargepaletter for FPL Briefing</h1>
+<p class="sub">Klikk på en palett for å se forhåndsvisning — så sier du navnet, og jeg bytter hele siden.</p>
+<div class="palette-grid">
+<div class="palette-card" onclick="preview('p1','emerald')"><div class="palette-swatch p1"><h2>🌿 Emerald</h2><p class="desc">Mørk grønn, rolig. Grønn accent gir FPL-assosiasjoner.</p><div class="color-row"><div><div class="color-chip" style="background:#0b0f0e"></div><div class="color-label">Bg</div></div><div><div class="color-chip" style="background:#111615"></div><div class="color-label">Card</div></div><div><div class="color-chip" style="background:#1a221f"></div><div class="color-label">Border</div></div><div><div class="color-chip" style="background:#34d399"></div><div class="color-label">Accent</div></div></div><div class="preview-card"><h3>⚽ Kapteinsvalg</h3><div class="preview-row"><span class="label">Haaland</span><span class="value">52.8</span><span class="preview-badge">Mest anbefalt</span></div><div class="preview-row"><span class="label">Salah</span><span class="value">49.3</span><span class="preview-badge">Mest anbefalt</span></div></div></div></div>
+<div class="palette-card" onclick="preview('p2','plum')"><div class="palette-swatch p2"><h2>🔮 Plum</h2><p class="desc">Lilla accent — varm, dyp, utradisjonell.</p><div class="color-row"><div><div class="color-chip" style="background:#0e0b10"></div><div class="color-label">Bg</div></div><div><div class="color-chip" style="background:#161218"></div><div class="color-label">Card</div></div><div><div class="color-chip" style="background:#221d26"></div><div class="color-label">Border</div></div><div><div class="color-chip" style="background:#c084fc"></div><div class="color-label">Accent</div></div></div><div class="preview-card"><h3>⚽ Kapteinsvalg</h3><div class="preview-row"><span class="label">Haaland</span><span class="value">52.8</span><span class="preview-badge">Mest anbefalt</span></div><div class="preview-row"><span class="label">Salah</span><span class="value">49.3</span><span class="preview-badge">Mest anbefalt</span></div></div></div></div>
+<div class="palette-card" onclick="preview('p3','amber')"><div class="palette-swatch p3"><h2>🔥 Amber</h2><p class="desc">Varm gul/orange — energisk, sepia-tonet.</p><div class="color-row"><div><div class="color-chip" style="background:#100d09"></div><div class="color-label">Bg</div></div><div><div class="color-chip" style="background:#181410"></div><div class="color-label">Card</div></div><div><div class="color-chip" style="background:#241e16"></div><div class="color-label">Border</div></div><div><div class="color-chip" style="background:#fbbf24"></div><div class="color-label">Accent</div></div></div><div class="preview-card"><h3>⚽ Kapteinsvalg</h3><div class="preview-row"><span class="label">Haaland</span><span class="value">52.8</span><span class="preview-badge">Mest anbefalt</span></div><div class="preview-row"><span class="label">Salah</span><span class="value">49.3</span><span class="preview-badge">Mest anbefalt</span></div></div></div></div>
+<div class="palette-card" onclick="preview('p4','nord')"><div class="palette-swatch p4"><h2>🧊 Nord</h2><p class="desc">Inspirert av Nord-tema. Kald blågrå, isblå undertoner.</p><div class="color-row"><div><div class="color-chip" style="background:#0c0f12"></div><div class="color-label">Bg</div></div><div><div class="color-chip" style="background:#13171c"></div><div class="color-label">Card</div></div><div><div class="color-chip" style="background:#1b2128"></div><div class="color-label">Border</div></div><div><div class="color-chip" style="background:#81a1c1"></div><div class="color-label">Accent</div></div></div><div class="preview-card"><h3>⚽ Kapteinsvalg</h3><div class="preview-row"><span class="label">Haaland</span><span class="value">52.8</span><span class="preview-badge">Mest anbefalt</span></div><div class="preview-row"><span class="label">Salah</span><span class="value">49.3</span><span class="preview-badge">Mest anbefalt</span></div></div></div></div>
+<div class="palette-card" onclick="preview('p5','mono')"><div class="palette-swatch p5"><h2>⚪ Monochrome</h2><p class="desc">Rent sort/hvitt. Hierarki via størrelse og spacing.</p><div class="color-row"><div><div class="color-chip" style="background:#090909"></div><div class="color-label">Bg</div></div><div><div class="color-chip" style="background:#111111"></div><div class="color-label">Card</div></div><div><div class="color-chip" style="background:#1a1a1a"></div><div class="color-label">Border</div></div><div><div class="color-chip" style="background:#e8e8e8"></div><div class="color-label">Accent</div></div></div><div class="preview-card"><h3>⚽ Kapteinsvalg</h3><div class="preview-row"><span class="label">Haaland</span><span class="value">52.8</span><span class="preview-badge">Mest anbefalt</span></div><div class="preview-row"><span class="label">Salah</span><span class="value">49.3</span><span class="preview-badge">Mest anbefalt</span></div></div></div></div>
+</div>
+<p id="status">Trykk på en palett for å se forhåndsvisning.</p>
+<script>
+function preview(cls, name) {
+  document.querySelectorAll('.palette-card').forEach(c => c.style.outline = 'none');
+  event.currentTarget.style.outline = '2px solid var(--accent, #6c8cff)';
+  document.getElementById('status').innerHTML = `✅ Valgt: <strong>${name}</strong>. Si "<strong>velg ${name}</strong>" så bytter jeg hele FPL-siden.`;
+}
+</script>
+</body>
+</html>
